@@ -1,0 +1,34 @@
+{
+  "tool": "artifact_validate",
+  "files": [
+    {
+      "path": "example/counter-bell.rs#L23",
+      "kind": "rust",
+      "checks": [
+        {
+          "check": "counter bell rings",
+          "status": "pass",
+          "detail": "Synthetic afternoon check."
+        }
+      ]
+    },
+    {
+      "path": "example/unlabelled-bell.rs",
+      "kind": "rust",
+      "checks": [
+        {
+          "check": "bell missing a source label",
+          "status": "fail",
+          "detail": "Synthetic check without a registered source."
+        }
+      ]
+    }
+  ],
+  "commands": [],
+  "missing_files": [],
+  "deterministic_ok": false,
+  "approval": null,
+  "reasons": [
+    "Fixture simulates one linked result and one unresolved reference."
+  ]
+}

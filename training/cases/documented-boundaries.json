@@ -1,0 +1,16 @@
+{
+  "family": "documented-boundaries",
+  "split": "train",
+  "cases": [
+    {
+      "variant": "supported-limits",
+      "spec": "code_chunk",
+      "state": {
+        "file": "docs/hermes.md",
+        "code": "Resume and prefetch never create storage or modify exports/ACS memory. Native write mirroring and pre-compression checkpoint providers are not implemented."
+      },
+      "outcome": "no_unfinished_work",
+      "review": "Prose documents the current supported boundary; it does not contain an unimplemented code path."
+    }
+  ]
+}

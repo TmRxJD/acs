@@ -1,0 +1,39 @@
+{
+  "tool": "code_quality_critic",
+  "advisory": true,
+  "tools": [],
+  "lint_findings": [],
+  "lint_counts": {},
+  "functions_analyzed": 2,
+  "hotspots": [
+    {
+      "file": "src\\ags.rs",
+      "name": "validate",
+      "start_line": 7,
+      "lines": 12,
+      "complexity": 4,
+      "max_nesting": 2,
+      "p_hard_to_maintain": null
+    },
+    {
+      "file": "src\\reflection.rs",
+      "name": "decode",
+      "start_line": 13,
+      "lines": 5,
+      "complexity": 2,
+      "max_nesting": 1,
+      "p_hard_to_maintain": null
+    }
+  ],
+  "duplicates": [],
+  "max_complexity": 4,
+  "max_function_lines": 12,
+  "maintainability": null,
+  "quality_score": 9.0,
+  "risk_level": "low",
+  "kev_ok": null,
+  "approval": true,
+  "reasons": [],
+  "duration_ms": 1,
+  "full_result": null
+}

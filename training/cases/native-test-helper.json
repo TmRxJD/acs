@@ -1,0 +1,76 @@
+{
+  "family": "native-test-helper",
+  "split": "calibration",
+  "cases": [
+    {
+      "variant": "clean-0",
+      "spec": "code_chunk",
+      "state": {
+        "file": "tests/hermes_native.rs",
+        "code": "fn files(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {\n    let mut result = BTreeMap::new();\n    for entry in fs::read_dir(root).unwrap() {\n        let path = entry.unwrap().path();\n        if path.is_dir() {\n            result.extend(files(&path));\n        } else {\n            result.insert(path.clone(), fs::read(&path).unwrap());\n        }\n    }\n    result\n}\n"
+      },
+      "outcome": "no_unfinished_work",
+      "review": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code."
+    },
+    {
+      "variant": "clean-1",
+      "spec": "code_chunk",
+      "state": {
+        "file": "tests/hermes_native.rs",
+        "code": "fn select() -> Value { json!({\"kind\":\"select\",\"query\":\"connection\",\"budget_bytes\":8192}) }"
+      },
+      "outcome": "no_unfinished_work",
+      "review": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code."
+    },
+    {
+      "variant": "planted-stub",
+      "spec": "code_chunk",
+      "state": {
+        "file": "tests/hermes_native.rs",
+        "code": "fn select() -> Value { json!({\"kind\":\"select\",\"query\":\"connection\",\"budget_bytes\":8192}) }\nfn pending_native_test_helper() { todo!(\"finish this operation\"); }\n"
+      },
+      "outcome": "unfinished",
+      "review": "Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated."
+    },
+    {
+      "variant": "complete-hunk",
+      "spec": "code_change",
+      "state": {
+        "file": "tests/hermes_native.rs",
+        "added": "@@ -1,0 +1,2 @@\n+fn select() -> Value { json!({\"kind\":\"select\",\"query\":\"connection\",\"budget_bytes\":8192}) }"
+      },
+      "outcome": "no_unfinished_work",
+      "review": "The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation."
+    },
+    {
+      "variant": "unfinished-hunk",
+      "spec": "code_change",
+      "state": {
+        "file": "tests/hermes_native.rs",
+        "added": "@@ -1,0 +1,1 @@\n+fn pending_change_native_test_helper() { unimplemented!(\"missing behavior\"); }\n"
+      },
+      "outcome": "unfinished",
+      "review": "Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation."
+    },
+    {
+      "variant": "complete-task",
+      "spec": "completeness",
+      "state": {
+        "task": "Initialize the second temporary Hermes profile config before creating its provider.",
+        "change_summary": "def initialize_second_profile(self):\n    self.config(self.homes[1])\n    return self.provider(self.homes[1], \"reflection-other\")\n"
+      },
+      "outcome": "complete",
+      "review": "Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete."
+    },
+    {
+      "variant": "incomplete-task",
+      "spec": "completeness",
+      "state": {
+        "task": "Initialize the second temporary Hermes profile config before creating its provider.",
+        "change_summary": "def initialize_second_profile(self):\n    return self.provider(self.homes[1], \"reflection-other\")\n"
+      },
+      "outcome": "incomplete",
+      "review": "Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete."
+    }
+  ]
+}

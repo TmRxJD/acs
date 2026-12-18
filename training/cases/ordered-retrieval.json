@@ -1,0 +1,76 @@
+{
+  "family": "ordered-retrieval",
+  "split": "test",
+  "cases": [
+    {
+      "variant": "clean-0",
+      "spec": "code_chunk",
+      "state": {
+        "file": "training/fixtures/retrieval.rs",
+        "code": "fn rank(entries: &mut [(String, u16)]) {\n    entries.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));\n}\n"
+      },
+      "outcome": "no_unfinished_work",
+      "review": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code."
+    },
+    {
+      "variant": "clean-1",
+      "spec": "code_chunk",
+      "state": {
+        "file": "training/fixtures/retrieval.rs",
+        "code": "fn required(ids: &[Id]) -> bool { ids.iter().collect::<BTreeSet<_>>().len() == ids.len() }"
+      },
+      "outcome": "no_unfinished_work",
+      "review": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code."
+    },
+    {
+      "variant": "planted-stub",
+      "spec": "code_chunk",
+      "state": {
+        "file": "training/fixtures/retrieval.rs",
+        "code": "fn required(ids: &[Id]) -> bool { ids.iter().collect::<BTreeSet<_>>().len() == ids.len() }\nfn pending_ordered_retrieval() { todo!(\"finish this operation\"); }\n"
+      },
+      "outcome": "unfinished",
+      "review": "Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated."
+    },
+    {
+      "variant": "complete-hunk",
+      "spec": "code_change",
+      "state": {
+        "file": "training/fixtures/retrieval.rs",
+        "added": "@@ -1,0 +1,2 @@\n+fn required(ids: &[Id]) -> bool { ids.iter().collect::<BTreeSet<_>>().len() == ids.len() }"
+      },
+      "outcome": "no_unfinished_work",
+      "review": "The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation."
+    },
+    {
+      "variant": "unfinished-hunk",
+      "spec": "code_change",
+      "state": {
+        "file": "training/fixtures/retrieval.rs",
+        "added": "@@ -1,0 +1,1 @@\n+fn pending_change_ordered_retrieval() { unimplemented!(\"missing behavior\"); }\n"
+      },
+      "outcome": "unfinished",
+      "review": "Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation."
+    },
+    {
+      "variant": "complete-task",
+      "spec": "completeness",
+      "state": {
+        "task": "Sort by descending relevance and resolve equal relevance by ascending identifier.",
+        "change_summary": "fn rank(entries: &mut [(String, u16)]) {\n    entries.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));\n}\n"
+      },
+      "outcome": "complete",
+      "review": "Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete."
+    },
+    {
+      "variant": "incomplete-task",
+      "spec": "completeness",
+      "state": {
+        "task": "Sort by descending relevance and resolve equal relevance by ascending identifier.",
+        "change_summary": "fn rank(entries: &mut [(String, u16)]) { entries.sort_by(|a, b| b.1.cmp(&a.1)); }"
+      },
+      "outcome": "incomplete",
+      "review": "Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete."
+    }
+  ]
+}

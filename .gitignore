@@ -1,0 +1,7 @@
+/target/
+/sessions/
+*.tmp
+.env
+/training/export-*/
+/training/smoke-*/
+__pycache__/

@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "source": "acs-projection",
+  "throughSeq": 788,
+  "updatedAt": "2026-01-01T12:00:00Z",
+  "compartments": {
+    "cafe.shift-log": {
+      "id": "cafe.shift-log",
+      "domain": "cafe",
+      "sources": [
+        {
+          "id": "code",
+          "tier": "primary",
+          "ref": "example/"
+        },
+        {
+          "id": "notes",
+          "tier": "secondary",
+          "ref": "example/notes/"
+        }
+      ]
+    }
+  },
+  "claims": {
+    "claim:counter-bell": {
+      "id": "claim:counter-bell",
+      "compartment": "cafe.shift-log",
+      "subject": "counter bell",
+      "predicate": "rings",
+      "value": true,
+      "claimType": "objective",
+      "verification": "verified_here",
+      "provenance": {
+        "origin": "code",
+        "sourceRef": "example/counter-bell.rs#L23",
+        "sourceVersion": "demo-1",
+        "verifiedAt": "2026-01-01T12:00:00Z"
+      },
+      "crossChecks": [
+        "example/checks/check-1.rs"
+      ]
+    },
+    "claim:door-bell": {
+      "id": "claim:door-bell",
+      "compartment": "cafe.shift-log",
+      "subject": "door bell",
+      "predicate": "rings",
+      "value": false,
+      "claimType": "objective",
+      "verification": "verified_here",
+      "provenance": {
+        "origin": "code",
+        "sourceRef": "example/door-bell.rs#L9",
+        "sourceVersion": "demo-1",
+        "verifiedAt": "2026-01-01T12:00:00Z"
+      },
+      "crossChecks": [
+        "example/checks/check-2.rs"
+      ]
+    },
+    "claim:seat-count": {
+      "id": "claim:seat-count",
+      "compartment": "cafe.shift-log",
+      "subject": "cafe",
+      "predicate": "chairs",
+      "value": 12,
+      "claimType": "objective",
+      "verification": "verified_here",
+      "provenance": {
+        "origin": "code",
+        "sourceRef": "example/seats.rs",
+        "sourceVersion": "demo-1",
+        "verifiedAt": "2026-01-01T12:00:00Z"
+      },
+      "crossChecks": [
+        "example/checks/check-3.rs"
+      ]
+    },
+    "claim:hours": {
+      "id": "claim:hours",
+      "compartment": "cafe.shift-log",
+      "subject": "cafe",
+      "predicate": "opens at",
+      "value": "08:00",
+      "claimType": "objective",
+      "verification": "verified_here",
+      "provenance": {
+        "origin": "code",
+        "sourceRef": "example/hours.rs",
+        "sourceVersion": "demo-1",
+        "verifiedAt": "2026-01-01T12:00:00Z"
+      },
+      "crossChecks": [
+        "example/checks/check-4.rs"
+      ]
+    },
+    "claim:back-door": {
+      "id": "claim:back-door",
+      "compartment": "cafe.shift-log",
+      "subject": "back door",
+      "predicate": "locks",
+      "value": true,
+      "claimType": "objective",
+      "verification": "verified_here",
+      "provenance": {
+        "origin": "code",
+        "sourceRef": "example/locks.rs",
+        "sourceVersion": "demo-1",
+        "verifiedAt": "2026-01-01T12:00:00Z"
+      },
+      "crossChecks": [
+        "example/checks/check-5.rs"
+      ]
+    },
+    "claim:cups": {
+      "id": "claim:cups",
+      "compartment": "cafe.shift-log",
+      "subject": "cup rack",
+      "predicate": "capacity",
+      "value": 16,
+      "claimType": "objective",
+      "verification": "verified_here",
+      "provenance": {
+        "origin": "code",
+        "sourceRef": "example/cups.rs",
+        "sourceVersion": "demo-1",
+        "verifiedAt": "2026-01-01T12:00:00Z"
+      },
+      "crossChecks": [
+        "example/checks/check-6.rs"
+      ]
+    },
+    "claim:ticket-gap": {
+      "id": "claim:ticket-gap",
+      "compartment": "cafe.shift-log",
+      "subject": "ticket rail",
+      "predicate": "slots",
+      "value": 4,
+      "claimType": "objective",
+      "verification": "verified_here",
+      "provenance": {
+        "origin": "code",
+        "sourceRef": "example/tickets.rs",
+        "sourceVersion": "demo-1",
+        "verifiedAt": "2026-01-01T12:00:00Z"
+      },
+      "crossChecks": [
+        "example/checks/check-7.rs"
+      ]
+    },
+    "claim:menu": {
+      "id": "claim:menu",
+      "compartment": "cafe.shift-log",
+      "subject": "menu stand",
+      "predicate": "location",
+      "value": "window",
+      "claimType": "objective",
+      "verification": "verified_here",
+      "provenance": {
+        "origin": "code",
+        "sourceRef": "example/menu.rs",
+        "sourceVersion": "demo-1",
+        "verifiedAt": "2026-01-01T12:00:00Z"
+      },
+      "crossChecks": [
+        "example/checks/check-8.rs"
+      ]
+    },
+    "claim:notice": {
+      "id": "claim:notice",
+      "compartment": "cafe.shift-log",
+      "subject": "noticeboard",
+      "predicate": "accessible",
+      "value": true,
+      "claimType": "objective",
+      "verification": "verified_here",
+      "provenance": {
+        "origin": "code",
+        "sourceRef": "example/notice.rs",
+        "sourceVersion": "demo-1",
+        "verifiedAt": "2026-01-01T12:00:00Z"
+      },
+      "crossChecks": [
+        "example/checks/check-9.rs"
+      ]
+    },
+    "claim:lighting": {
+      "id": "claim:lighting",
+      "compartment": "cafe.shift-log",
+      "subject": "front room",
+      "predicate": "lighting",
+      "value": "comfortable",
+      "claimType": "sentiment",
+      "verification": "unverified",
+      "provenance": {
+        "origin": "notes",
+        "sourceRef": "example/lighting.md",
+        "sourceVersion": "demo-1",
+        "verifiedAt": null
+      },
+      "crossChecks": []
+    },
+    "claim:counter": {
+      "id": "claim:counter",
+      "compartment": "cafe.shift-log",
+      "subject": "counter",
+      "predicate": "layout",
+      "value": "easy to scan",
+      "claimType": "sentiment",
+      "verification": "unverified",
+      "provenance": {
+        "origin": "notes",
+        "sourceRef": "example/counter.md",
+        "sourceVersion": "demo-1",
+        "verifiedAt": null
+      },
+      "crossChecks": []
+    }
+  }
+}

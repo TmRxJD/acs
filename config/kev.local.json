@@ -1,0 +1,3 @@
+[
+  {"kind":"kev","config":{"endpoint":"http://127.0.0.1:8089/v1/decide","model":"kev-4b","api_key_env":null,"timeout_ms":30000,"max_tokens":512,"max_input_tokens":4096,"seed":0}}
+]

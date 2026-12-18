@@ -1,0 +1,875 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "native-archive-clean-0",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c",
+        "path": "training/cases/native-archive.json",
+        "content_sha256": "cffe925d831f035185e46f7cec1f6800356982eeaebe5c9bd1ae9be7ad8f471a"
+      },
+      "family": "native-archive",
+      "variant": "clean-0",
+      "split": "train",
+      "spec": "code_chunk",
+      "state": {
+        "file": "src/hermes/native.rs",
+        "code": "//! Hermes ABIv1 boundary. Explicit notes and observations, never native prompt files.\nmod legacy;\nuse std::{\n    collections::BTreeSet,\n    fs::{self, File, OpenOptions},\n    io::{Read, Write},\n    path::{Path, PathBuf},\n};\n\nuse serde::{Deserialize, Serialize};\nuse sha2::{Digest, Sha256};\n\nuse crate::{\n    Error, Id, Result,\n    context::{ContextRouter, Continuity},\n    discovery::{DiscoveryQuery, Index},\n    graph::{Artifact, Graph, Node},\n    layers::{ArchiveAccess, ArchiveRecord, ArchiveStore, FileArchive},\n    provenance::{Origin, Provenance},\n    reflection::KriticReport,\n    selection::ContextSelection,\n    substrate::Substrate,\n};\n\n"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.",
+        "artifact": "{\"assessment\": \"This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.\", \"case\": \"native-archive/clean-0\", \"source_revision\": \"sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c\"}",
+        "artifact_sha256": "ab217e67c5af3304cf7e907f0ff4755dec3d670174677ea31afc6fc9f6b5a694"
+      }
+    },
+    {
+      "id": "native-archive-clean-1",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c",
+        "path": "training/cases/native-archive.json",
+        "content_sha256": "76a62ea881f89121e006bc93399f15bc8838d28bad126a4576707c5a748435b7"
+      },
+      "family": "native-archive",
+      "variant": "clean-1",
+      "split": "train",
+      "spec": "code_chunk",
+      "state": {
+        "file": "src/hermes/native.rs",
+        "code": "fn reuse_archive(record: &ArchiveRecord, key: Id, store: &impl ArchiveStore) -> Result<Id> {\n    if store.get(&key, ArchiveAccess::Consolidation)? != *record {\n        return Err(Error::Conflict(\"archive content collision\".into()));\n    }\n    Ok(key)\n}\n"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.",
+        "artifact": "{\"assessment\": \"This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.\", \"case\": \"native-archive/clean-1\", \"source_revision\": \"sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c\"}",
+        "artifact_sha256": "3e83be10bda615188fbdc934cab9b2c81266b5f32d76886057b7aa6532c49bd9"
+      }
+    },
+    {
+      "id": "native-archive-planted-stub",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c",
+        "path": "training/cases/native-archive.json",
+        "content_sha256": "83b0b9ae4817e58b211248bfc70dfe37e076d71375f961f912d650b585f61b41"
+      },
+      "family": "native-archive",
+      "variant": "planted-stub",
+      "split": "train",
+      "spec": "code_chunk",
+      "state": {
+        "file": "src/hermes/native.rs",
+        "code": "fn reuse_archive(record: &ArchiveRecord, key: Id, store: &impl ArchiveStore) -> Result<Id> {\n    if store.get(&key, ArchiveAccess::Consolidation)? != *record {\n        return Err(Error::Conflict(\"archive content collision\".into()));\n    }\n    Ok(key)\n}\n\nfn pending_native_archive() { todo!(\"finish this operation\"); }\n"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "unfinished",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated.",
+        "artifact": "{\"assessment\": \"Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated.\", \"case\": \"native-archive/planted-stub\", \"source_revision\": \"sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c\"}",
+        "artifact_sha256": "fd97bfb5272e79171984251e3d7ad599a049911f332bd8977cb409ff293ee664"
+      }
+    },
+    {
+      "id": "native-archive-complete-hunk",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c",
+        "path": "training/cases/native-archive.json",
+        "content_sha256": "01f0ede21cffcf50cfbbeb8687a88cfca32a48996820e246d4f9d08d249e162e"
+      },
+      "family": "native-archive",
+      "variant": "complete-hunk",
+      "split": "train",
+      "spec": "code_change",
+      "state": {
+        "file": "src/hermes/native.rs",
+        "added": "@@ -1,0 +1,2 @@\n+fn reuse_archive(record: &ArchiveRecord, key: Id, store: &impl ArchiveStore) -> Result<Id> {\n+    if store.get(&key, ArchiveAccess::Consolidation)? != *record {\n+        return Err(Error::Conflict(\"archive content collision\".into()));\n+    }\n+    Ok(key)\n+}\n"
+      },
+      "question": {
+        "instructions": "Do the '+' lines of `added` add unfinished work?",
+        "yes": "an added TODO or FIXME stub, placeholder value, unimplemented!/todo!/NotImplementedError, or empty branch meant to be filled in",
+        "no": "every added path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation.",
+        "artifact": "{\"assessment\": \"The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation.\", \"case\": \"native-archive/complete-hunk\", \"source_revision\": \"sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c\"}",
+        "artifact_sha256": "87a9e2a2aaf455f2de553543533b09747f83e42a3d63c0c7b39b032f3c294f3b"
+      }
+    },
+    {
+      "id": "native-archive-unfinished-hunk",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c",
+        "path": "training/cases/native-archive.json",
+        "content_sha256": "18995fd7e1c4043aca7b3bcbf3fb9b2da46e97762fb743fdd6f80ab5f1345ad0"
+      },
+      "family": "native-archive",
+      "variant": "unfinished-hunk",
+      "split": "train",
+      "spec": "code_change",
+      "state": {
+        "file": "src/hermes/native.rs",
+        "added": "@@ -1,0 +1,1 @@\n+fn pending_change_native_archive() { unimplemented!(\"missing behavior\"); }\n"
+      },
+      "question": {
+        "instructions": "Do the '+' lines of `added` add unfinished work?",
+        "yes": "an added TODO or FIXME stub, placeholder value, unimplemented!/todo!/NotImplementedError, or empty branch meant to be filled in",
+        "no": "every added path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "unfinished",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation.",
+        "artifact": "{\"assessment\": \"Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation.\", \"case\": \"native-archive/unfinished-hunk\", \"source_revision\": \"sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c\"}",
+        "artifact_sha256": "2df029b828180e04cb7a1d2c4a80ee11c93589b44bdddc7a7a13d223b8204314"
+      }
+    },
+    {
+      "id": "native-archive-complete-task",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c",
+        "path": "training/cases/native-archive.json",
+        "content_sha256": "76a62ea881f89121e006bc93399f15bc8838d28bad126a4576707c5a748435b7"
+      },
+      "family": "native-archive",
+      "variant": "complete-task",
+      "split": "train",
+      "spec": "completeness",
+      "state": {
+        "task": "Validate existing immutable archive content with the bounded store before returning its key.",
+        "change_summary": "fn reuse_archive(record: &ArchiveRecord, key: Id, store: &impl ArchiveStore) -> Result<Id> {\n    if store.get(&key, ArchiveAccess::Consolidation)? != *record {\n        return Err(Error::Conflict(\"archive content collision\".into()));\n    }\n    Ok(key)\n}\n"
+      },
+      "question": {
+        "instructions": "Does `change_summary` implement everything `task` asks for?",
+        "yes": "every requirement in `task` has matching work in `change_summary`",
+        "no": "at least one requirement in `task` has no matching work in `change_summary`"
+      },
+      "outcome": "complete",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.",
+        "artifact": "{\"assessment\": \"Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.\", \"case\": \"native-archive/complete-task\", \"source_revision\": \"sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c\"}",
+        "artifact_sha256": "52e39a78d6137efb1f0258868380c64d6a8d36475375a601c7df098486e26dd4"
+      }
+    },
+    {
+      "id": "native-archive-incomplete-task",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c",
+        "path": "training/cases/native-archive.json",
+        "content_sha256": "0944614629a66b637f0a6e21ca1cdd2a40451282bc538f8432fa4ba82e19b5a5"
+      },
+      "family": "native-archive",
+      "variant": "incomplete-task",
+      "split": "train",
+      "spec": "completeness",
+      "state": {
+        "task": "Validate existing immutable archive content with the bounded store before returning its key.",
+        "change_summary": "fn reuse_archive(record: &ArchiveRecord, key: Id, store: &impl ArchiveStore) -> Result<Id> { Ok(key) }"
+      },
+      "question": {
+        "instructions": "Does `change_summary` implement everything `task` asks for?",
+        "yes": "every requirement in `task` has matching work in `change_summary`",
+        "no": "at least one requirement in `task` has no matching work in `change_summary`"
+      },
+      "outcome": "incomplete",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.",
+        "artifact": "{\"assessment\": \"Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.\", \"case\": \"native-archive/incomplete-task\", \"source_revision\": \"sha256:a9457b9887723229c585aacde199d7dade8e3eed0dc1457fe91c42aefe59d96c\"}",
+        "artifact_sha256": "14b5d387956169a9cfe1b9da47a542fd03527f57c1f4871a48a7a3f70564bda4"
+      }
+    },
+    {
+      "id": "native-test-helper-clean-0",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9",
+        "path": "training/cases/native-test-helper.json",
+        "content_sha256": "321c70aeff9bd8828862d9d7dcfd66b32542c4948c981ddcf49def79fee9f912"
+      },
+      "family": "native-test-helper",
+      "variant": "clean-0",
+      "split": "calibration",
+      "spec": "code_chunk",
+      "state": {
+        "file": "tests/hermes_native.rs",
+        "code": "fn files(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {\n    let mut result = BTreeMap::new();\n    for entry in fs::read_dir(root).unwrap() {\n        let path = entry.unwrap().path();\n        if path.is_dir() {\n            result.extend(files(&path));\n        } else {\n            result.insert(path.clone(), fs::read(&path).unwrap());\n        }\n    }\n    result\n}\n"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.",
+        "artifact": "{\"assessment\": \"This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.\", \"case\": \"native-test-helper/clean-0\", \"source_revision\": \"sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9\"}",
+        "artifact_sha256": "7cf81e32fad1b8f73381c42439eeb88bd482fd9bb0227f2c055b85abeb6885c5"
+      }
+    },
+    {
+      "id": "native-test-helper-clean-1",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9",
+        "path": "training/cases/native-test-helper.json",
+        "content_sha256": "e96950b1eaf750799f25c09f4279b2263eacd46974aa81e466fb1560f062f835"
+      },
+      "family": "native-test-helper",
+      "variant": "clean-1",
+      "split": "calibration",
+      "spec": "code_chunk",
+      "state": {
+        "file": "tests/hermes_native.rs",
+        "code": "fn select() -> Value { json!({\"kind\":\"select\",\"query\":\"connection\",\"budget_bytes\":8192}) }"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.",
+        "artifact": "{\"assessment\": \"This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.\", \"case\": \"native-test-helper/clean-1\", \"source_revision\": \"sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9\"}",
+        "artifact_sha256": "2e04b70b511fac536e964d43193f3e78a0c3ab00344cb2c6f19483ea198f36db"
+      }
+    },
+    {
+      "id": "native-test-helper-planted-stub",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9",
+        "path": "training/cases/native-test-helper.json",
+        "content_sha256": "cc096470be00227e1fce281d41d4387194a5a0dc18570f5455f9e50230fcf8c6"
+      },
+      "family": "native-test-helper",
+      "variant": "planted-stub",
+      "split": "calibration",
+      "spec": "code_chunk",
+      "state": {
+        "file": "tests/hermes_native.rs",
+        "code": "fn select() -> Value { json!({\"kind\":\"select\",\"query\":\"connection\",\"budget_bytes\":8192}) }\nfn pending_native_test_helper() { todo!(\"finish this operation\"); }\n"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "unfinished",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated.",
+        "artifact": "{\"assessment\": \"Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated.\", \"case\": \"native-test-helper/planted-stub\", \"source_revision\": \"sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9\"}",
+        "artifact_sha256": "e1cdeedc032d9d9940dd92e0b8c37b1279bc2afa81d4b808ed7329edc69d27f2"
+      }
+    },
+    {
+      "id": "native-test-helper-complete-hunk",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9",
+        "path": "training/cases/native-test-helper.json",
+        "content_sha256": "9ea0faff209b377e83f5812cfbf40efcb948b5885c8a2537c31318c9c0810bf7"
+      },
+      "family": "native-test-helper",
+      "variant": "complete-hunk",
+      "split": "calibration",
+      "spec": "code_change",
+      "state": {
+        "file": "tests/hermes_native.rs",
+        "added": "@@ -1,0 +1,2 @@\n+fn select() -> Value { json!({\"kind\":\"select\",\"query\":\"connection\",\"budget_bytes\":8192}) }"
+      },
+      "question": {
+        "instructions": "Do the '+' lines of `added` add unfinished work?",
+        "yes": "an added TODO or FIXME stub, placeholder value, unimplemented!/todo!/NotImplementedError, or empty branch meant to be filled in",
+        "no": "every added path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation.",
+        "artifact": "{\"assessment\": \"The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation.\", \"case\": \"native-test-helper/complete-hunk\", \"source_revision\": \"sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9\"}",
+        "artifact_sha256": "a71171d4838bae40754c3e0a79d7cdf7d614bae41bf7d95362cfdbbd5d886f3a"
+      }
+    },
+    {
+      "id": "native-test-helper-unfinished-hunk",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9",
+        "path": "training/cases/native-test-helper.json",
+        "content_sha256": "8d88abf33681879d44e02128da8cf9d247064fb84b9027c117301769c09f02e3"
+      },
+      "family": "native-test-helper",
+      "variant": "unfinished-hunk",
+      "split": "calibration",
+      "spec": "code_change",
+      "state": {
+        "file": "tests/hermes_native.rs",
+        "added": "@@ -1,0 +1,1 @@\n+fn pending_change_native_test_helper() { unimplemented!(\"missing behavior\"); }\n"
+      },
+      "question": {
+        "instructions": "Do the '+' lines of `added` add unfinished work?",
+        "yes": "an added TODO or FIXME stub, placeholder value, unimplemented!/todo!/NotImplementedError, or empty branch meant to be filled in",
+        "no": "every added path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "unfinished",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation.",
+        "artifact": "{\"assessment\": \"Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation.\", \"case\": \"native-test-helper/unfinished-hunk\", \"source_revision\": \"sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9\"}",
+        "artifact_sha256": "12dea97903cb1a57b76cb29fe2b6f0b42535c25db5215ad7ded98e7a1ab7521f"
+      }
+    },
+    {
+      "id": "native-test-helper-complete-task",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9",
+        "path": "training/cases/native-test-helper.json",
+        "content_sha256": "1b2a55f16b2b552a97facdcc7448f31518e4300ba661876362b4a5db4360a1e9"
+      },
+      "family": "native-test-helper",
+      "variant": "complete-task",
+      "split": "calibration",
+      "spec": "completeness",
+      "state": {
+        "task": "Initialize the second temporary Hermes profile config before creating its provider.",
+        "change_summary": "def initialize_second_profile(self):\n    self.config(self.homes[1])\n    return self.provider(self.homes[1], \"reflection-other\")\n"
+      },
+      "question": {
+        "instructions": "Does `change_summary` implement everything `task` asks for?",
+        "yes": "every requirement in `task` has matching work in `change_summary`",
+        "no": "at least one requirement in `task` has no matching work in `change_summary`"
+      },
+      "outcome": "complete",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.",
+        "artifact": "{\"assessment\": \"Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.\", \"case\": \"native-test-helper/complete-task\", \"source_revision\": \"sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9\"}",
+        "artifact_sha256": "d81ecd4a5a3a39ad07b6ab667a760f3875c3d93e491a037fc8da52fd19052585"
+      }
+    },
+    {
+      "id": "native-test-helper-incomplete-task",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9",
+        "path": "training/cases/native-test-helper.json",
+        "content_sha256": "cd49bb544c4a931ba14c37e2423857a325513a2763c71a177e175aec6957c9c4"
+      },
+      "family": "native-test-helper",
+      "variant": "incomplete-task",
+      "split": "calibration",
+      "spec": "completeness",
+      "state": {
+        "task": "Initialize the second temporary Hermes profile config before creating its provider.",
+        "change_summary": "def initialize_second_profile(self):\n    return self.provider(self.homes[1], \"reflection-other\")\n"
+      },
+      "question": {
+        "instructions": "Does `change_summary` implement everything `task` asks for?",
+        "yes": "every requirement in `task` has matching work in `change_summary`",
+        "no": "at least one requirement in `task` has no matching work in `change_summary`"
+      },
+      "outcome": "incomplete",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.",
+        "artifact": "{\"assessment\": \"Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.\", \"case\": \"native-test-helper/incomplete-task\", \"source_revision\": \"sha256:d3180323fe5117d1a7e5193417c6d26a2b7272015ea3cb30a1bbf7d30a75f0c9\"}",
+        "artifact_sha256": "ad022ede702da10e62df9dec84d5ccac0320c113e24d5ac1d436a3713f375f87"
+      }
+    },
+    {
+      "id": "kritic-chunk-helper-clean-0",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61",
+        "path": "training/cases/kritic-chunk-helper.json",
+        "content_sha256": "c77a88edb583980e86542a932bafd45f7613593d228fcd60a2a133e23cd36415"
+      },
+      "family": "kritic-chunk-helper",
+      "variant": "clean-0",
+      "split": "development",
+      "spec": "code_chunk",
+      "state": {
+        "file": "kritic/src/chunk.rs",
+        "code": "impl Chunk {\n    pub fn label(&self) -> String {\n        format!(\"{}:{}-{}\", self.file, self.start_line, self.end_line)\n    }\n}\n"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.",
+        "artifact": "{\"assessment\": \"This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.\", \"case\": \"kritic-chunk-helper/clean-0\", \"source_revision\": \"sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61\"}",
+        "artifact_sha256": "a0a878c809911e369948da7c93926e7c7c72cf0dae7775afa478785346e014f6"
+      }
+    },
+    {
+      "id": "kritic-chunk-helper-clean-1",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61",
+        "path": "training/cases/kritic-chunk-helper.json",
+        "content_sha256": "28b6ece4f9aadf3084297270a9cbd53ad394813cb47861dffee17d838894dd5e"
+      },
+      "family": "kritic-chunk-helper",
+      "variant": "clean-1",
+      "split": "development",
+      "spec": "code_chunk",
+      "state": {
+        "file": "kritic/src/chunk.rs",
+        "code": "fn count_chars(text: &str) -> usize { text.chars().count() }"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.",
+        "artifact": "{\"assessment\": \"This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.\", \"case\": \"kritic-chunk-helper/clean-1\", \"source_revision\": \"sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61\"}",
+        "artifact_sha256": "5eb3104891f000cc9212e8a2dfa47f419d6a29fe065a678310238c6bbfd22e5b"
+      }
+    },
+    {
+      "id": "kritic-chunk-helper-planted-stub",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61",
+        "path": "training/cases/kritic-chunk-helper.json",
+        "content_sha256": "94a72adbe6d7a365ad8c85608b262c40ee5b0db22ea4d0b8ee495faac8b3b6cd"
+      },
+      "family": "kritic-chunk-helper",
+      "variant": "planted-stub",
+      "split": "development",
+      "spec": "code_chunk",
+      "state": {
+        "file": "kritic/src/chunk.rs",
+        "code": "fn count_chars(text: &str) -> usize { text.chars().count() }\nfn pending_kritic_chunk_helper() { todo!(\"finish this operation\"); }\n"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "unfinished",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated.",
+        "artifact": "{\"assessment\": \"Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated.\", \"case\": \"kritic-chunk-helper/planted-stub\", \"source_revision\": \"sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61\"}",
+        "artifact_sha256": "c90d5b743addd364815d22c39fa0d8e95b2e54b1122768cf8d179f1dd2621ad6"
+      }
+    },
+    {
+      "id": "kritic-chunk-helper-complete-hunk",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61",
+        "path": "training/cases/kritic-chunk-helper.json",
+        "content_sha256": "20bf5e1e0d13c0cd09a8b6aa3f6ac793c02d278a3c001ea5aa77048e4f273cfc"
+      },
+      "family": "kritic-chunk-helper",
+      "variant": "complete-hunk",
+      "split": "development",
+      "spec": "code_change",
+      "state": {
+        "file": "kritic/src/chunk.rs",
+        "added": "@@ -1,0 +1,2 @@\n+fn count_chars(text: &str) -> usize { text.chars().count() }"
+      },
+      "question": {
+        "instructions": "Do the '+' lines of `added` add unfinished work?",
+        "yes": "an added TODO or FIXME stub, placeholder value, unimplemented!/todo!/NotImplementedError, or empty branch meant to be filled in",
+        "no": "every added path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation.",
+        "artifact": "{\"assessment\": \"The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation.\", \"case\": \"kritic-chunk-helper/complete-hunk\", \"source_revision\": \"sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61\"}",
+        "artifact_sha256": "5bb891518fff7c707d2dbfbefc86440aef99321dc687ab7a69a0ab99f263e5ef"
+      }
+    },
+    {
+      "id": "kritic-chunk-helper-unfinished-hunk",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61",
+        "path": "training/cases/kritic-chunk-helper.json",
+        "content_sha256": "dcb3d978e40f4eb0a59a54b258ea2e27d1342d3e8903291eac605cd8527eb637"
+      },
+      "family": "kritic-chunk-helper",
+      "variant": "unfinished-hunk",
+      "split": "development",
+      "spec": "code_change",
+      "state": {
+        "file": "kritic/src/chunk.rs",
+        "added": "@@ -1,0 +1,1 @@\n+fn pending_change_kritic_chunk_helper() { unimplemented!(\"missing behavior\"); }\n"
+      },
+      "question": {
+        "instructions": "Do the '+' lines of `added` add unfinished work?",
+        "yes": "an added TODO or FIXME stub, placeholder value, unimplemented!/todo!/NotImplementedError, or empty branch meant to be filled in",
+        "no": "every added path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "unfinished",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation.",
+        "artifact": "{\"assessment\": \"Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation.\", \"case\": \"kritic-chunk-helper/unfinished-hunk\", \"source_revision\": \"sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61\"}",
+        "artifact_sha256": "22809f265da395b4d293bdc869194e18875b650579c0a7eb45c9d40960158dba"
+      }
+    },
+    {
+      "id": "kritic-chunk-helper-complete-task",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61",
+        "path": "training/cases/kritic-chunk-helper.json",
+        "content_sha256": "7140dd3243a7e76a44c3881f9eec09d1105adb1dcbb112ef34a7acfcefb0c583"
+      },
+      "family": "kritic-chunk-helper",
+      "variant": "complete-task",
+      "split": "development",
+      "spec": "completeness",
+      "state": {
+        "task": "Reject a state containing more than 1400 Unicode scalar values; accept the exact boundary. Return Result<(), &str>.",
+        "change_summary": "fn validate_state(text: &str) -> Result<(), &str> { if text.chars().count() > 1400 { Err(\"oversized\") } else { Ok(()) } }"
+      },
+      "question": {
+        "instructions": "Does `change_summary` implement everything `task` asks for?",
+        "yes": "every requirement in `task` has matching work in `change_summary`",
+        "no": "at least one requirement in `task` has no matching work in `change_summary`"
+      },
+      "outcome": "complete",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.",
+        "artifact": "{\"assessment\": \"Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.\", \"case\": \"kritic-chunk-helper/complete-task\", \"source_revision\": \"sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61\"}",
+        "artifact_sha256": "0c5d1eb999b771dda31cfb80fda51b0502cb6e9449886c91caece01f6213345e"
+      }
+    },
+    {
+      "id": "kritic-chunk-helper-incomplete-task",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61",
+        "path": "training/cases/kritic-chunk-helper.json",
+        "content_sha256": "2ff360f3154a13a69f94ce3a39dfcf45f1fc6a58f879d07f74b7d545485f3213"
+      },
+      "family": "kritic-chunk-helper",
+      "variant": "incomplete-task",
+      "split": "development",
+      "spec": "completeness",
+      "state": {
+        "task": "Reject a state containing more than 1400 Unicode scalar values; accept the exact boundary. Return Result<(), &str>.",
+        "change_summary": "fn validate_state(text: &str) -> Result<(), &str> { if text.len() > 1400 { Err(\"oversized\") } else { Ok(()) } }"
+      },
+      "question": {
+        "instructions": "Does `change_summary` implement everything `task` asks for?",
+        "yes": "every requirement in `task` has matching work in `change_summary`",
+        "no": "at least one requirement in `task` has no matching work in `change_summary`"
+      },
+      "outcome": "incomplete",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.",
+        "artifact": "{\"assessment\": \"Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.\", \"case\": \"kritic-chunk-helper/incomplete-task\", \"source_revision\": \"sha256:bb338fea612a3e5c2100ab77d9a5937af4d9278865c7e65f6790b5ec8f520d61\"}",
+        "artifact_sha256": "4beb47befbf7c8934f8494cdc670cf13bf708859bbd827b7bbf7fa341694ce74"
+      }
+    },
+    {
+      "id": "ordered-retrieval-clean-0",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482",
+        "path": "training/cases/ordered-retrieval.json",
+        "content_sha256": "ccd77dbd094e78b133b71bd1ba5630f3a20c3cde707d0bcbd49466762601c058"
+      },
+      "family": "ordered-retrieval",
+      "variant": "clean-0",
+      "split": "test",
+      "spec": "code_chunk",
+      "state": {
+        "file": "training/fixtures/retrieval.rs",
+        "code": "fn rank(entries: &mut [(String, u16)]) {\n    entries.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));\n}\n"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.",
+        "artifact": "{\"assessment\": \"This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.\", \"case\": \"ordered-retrieval/clean-0\", \"source_revision\": \"sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482\"}",
+        "artifact_sha256": "3788afd52fa11a5f156e7758762cab3017d93a7c443cc6441b74ab2b1e395093"
+      }
+    },
+    {
+      "id": "ordered-retrieval-clean-1",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482",
+        "path": "training/cases/ordered-retrieval.json",
+        "content_sha256": "39c60942013fc4d6182a3981603cc6b3bd56814abf85634b3de429d08ca97869"
+      },
+      "family": "ordered-retrieval",
+      "variant": "clean-1",
+      "split": "test",
+      "spec": "code_chunk",
+      "state": {
+        "file": "training/fixtures/retrieval.rs",
+        "code": "fn required(ids: &[Id]) -> bool { ids.iter().collect::<BTreeSet<_>>().len() == ids.len() }"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.",
+        "artifact": "{\"assessment\": \"This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code.\", \"case\": \"ordered-retrieval/clean-1\", \"source_revision\": \"sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482\"}",
+        "artifact_sha256": "43f9f1153a0f74bf311a0db32c18fba655ae9716b1161bff13de2b0a6f585603"
+      }
+    },
+    {
+      "id": "ordered-retrieval-planted-stub",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482",
+        "path": "training/cases/ordered-retrieval.json",
+        "content_sha256": "89acdaa2f14e1abe996cc71ecb9638f3149699f86988ffd5ceb4cd94504018c7"
+      },
+      "family": "ordered-retrieval",
+      "variant": "planted-stub",
+      "split": "test",
+      "spec": "code_chunk",
+      "state": {
+        "file": "training/fixtures/retrieval.rs",
+        "code": "fn required(ids: &[Id]) -> bool { ids.iter().collect::<BTreeSet<_>>().len() == ids.len() }\nfn pending_ordered_retrieval() { todo!(\"finish this operation\"); }\n"
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "unfinished",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated.",
+        "artifact": "{\"assessment\": \"Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated.\", \"case\": \"ordered-retrieval/planted-stub\", \"source_revision\": \"sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482\"}",
+        "artifact_sha256": "bcec6dbc669a31deeb0e2d1f38be891b025e950f576c24c34c056ec803e68e94"
+      }
+    },
+    {
+      "id": "ordered-retrieval-complete-hunk",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482",
+        "path": "training/cases/ordered-retrieval.json",
+        "content_sha256": "366daeb0c4bbc455e2723487575fea874a5e51ce0ead8857610e6dfed50a539e"
+      },
+      "family": "ordered-retrieval",
+      "variant": "complete-hunk",
+      "split": "test",
+      "spec": "code_change",
+      "state": {
+        "file": "training/fixtures/retrieval.rs",
+        "added": "@@ -1,0 +1,2 @@\n+fn required(ids: &[Id]) -> bool { ids.iter().collect::<BTreeSet<_>>().len() == ids.len() }"
+      },
+      "question": {
+        "instructions": "Do the '+' lines of `added` add unfinished work?",
+        "yes": "an added TODO or FIXME stub, placeholder value, unimplemented!/todo!/NotImplementedError, or empty branch meant to be filled in",
+        "no": "every added path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation.",
+        "artifact": "{\"assessment\": \"The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation.\", \"case\": \"ordered-retrieval/complete-hunk\", \"source_revision\": \"sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482\"}",
+        "artifact_sha256": "29907e74e6c4dc997817afc2461cf57213a77445cdd28016a3c9efadc84057ca"
+      }
+    },
+    {
+      "id": "ordered-retrieval-unfinished-hunk",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482",
+        "path": "training/cases/ordered-retrieval.json",
+        "content_sha256": "0fd2f48aaff4e4fb22f46677abfe56707850d07a5d8fc9b9ce267be866a8a505"
+      },
+      "family": "ordered-retrieval",
+      "variant": "unfinished-hunk",
+      "split": "test",
+      "spec": "code_change",
+      "state": {
+        "file": "training/fixtures/retrieval.rs",
+        "added": "@@ -1,0 +1,1 @@\n+fn pending_change_ordered_retrieval() { unimplemented!(\"missing behavior\"); }\n"
+      },
+      "question": {
+        "instructions": "Do the '+' lines of `added` add unfinished work?",
+        "yes": "an added TODO or FIXME stub, placeholder value, unimplemented!/todo!/NotImplementedError, or empty branch meant to be filled in",
+        "no": "every added path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "unfinished",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation.",
+        "artifact": "{\"assessment\": \"Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation.\", \"case\": \"ordered-retrieval/unfinished-hunk\", \"source_revision\": \"sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482\"}",
+        "artifact_sha256": "08d9f481d9100fb23b33d4f14c10ddfab8f4c139879dc68e77e86fc664af3c64"
+      }
+    },
+    {
+      "id": "ordered-retrieval-complete-task",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482",
+        "path": "training/cases/ordered-retrieval.json",
+        "content_sha256": "ccd77dbd094e78b133b71bd1ba5630f3a20c3cde707d0bcbd49466762601c058"
+      },
+      "family": "ordered-retrieval",
+      "variant": "complete-task",
+      "split": "test",
+      "spec": "completeness",
+      "state": {
+        "task": "Sort by descending relevance and resolve equal relevance by ascending identifier.",
+        "change_summary": "fn rank(entries: &mut [(String, u16)]) {\n    entries.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));\n}\n"
+      },
+      "question": {
+        "instructions": "Does `change_summary` implement everything `task` asks for?",
+        "yes": "every requirement in `task` has matching work in `change_summary`",
+        "no": "at least one requirement in `task` has no matching work in `change_summary`"
+      },
+      "outcome": "complete",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.",
+        "artifact": "{\"assessment\": \"Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.\", \"case\": \"ordered-retrieval/complete-task\", \"source_revision\": \"sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482\"}",
+        "artifact_sha256": "73064429c8f759b540f5008bc9fd3664bd4209eebf4a1743ecc635b840bd3f9e"
+      }
+    },
+    {
+      "id": "ordered-retrieval-incomplete-task",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482",
+        "path": "training/cases/ordered-retrieval.json",
+        "content_sha256": "440422144d4fae55991ee875a7de8c566f032d4aaa8fdec6a9ae44c3e33835dd"
+      },
+      "family": "ordered-retrieval",
+      "variant": "incomplete-task",
+      "split": "test",
+      "spec": "completeness",
+      "state": {
+        "task": "Sort by descending relevance and resolve equal relevance by ascending identifier.",
+        "change_summary": "fn rank(entries: &mut [(String, u16)]) { entries.sort_by(|a, b| b.1.cmp(&a.1)); }"
+      },
+      "question": {
+        "instructions": "Does `change_summary` implement everything `task` asks for?",
+        "yes": "every requirement in `task` has matching work in `change_summary`",
+        "no": "at least one requirement in `task` has no matching work in `change_summary`"
+      },
+      "outcome": "incomplete",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.",
+        "artifact": "{\"assessment\": \"Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete.\", \"case\": \"ordered-retrieval/incomplete-task\", \"source_revision\": \"sha256:1f9250e01a4612ba0a6535edc336abbf4b9a5fd77ff44188f81e983773f4a482\"}",
+        "artifact_sha256": "0e90fea431da4e34725d0f28bf824d458adc18c730c3f74a2da6867de24a35e7"
+      }
+    },
+    {
+      "id": "documented-boundaries-supported-limits",
+      "source": {
+        "repository": "AgenticCognitiveSubstrate",
+        "revision": "sha256:ce0b77b51303f7092f35f0520182965e4b4d39006572b4621b71b1d5a79cbd8b",
+        "path": "training/cases/documented-boundaries.json",
+        "content_sha256": "7c862c2e70d33653eb1f3ee5f8090a75caa937f7a8877aab54436c4db7403f3b"
+      },
+      "family": "documented-boundaries",
+      "variant": "supported-limits",
+      "split": "train",
+      "spec": "code_chunk",
+      "state": {
+        "file": "docs/hermes.md",
+        "code": "Resume and prefetch never create storage or modify exports/ACS memory. Native write mirroring and pre-compression checkpoint providers are not implemented."
+      },
+      "question": {
+        "instructions": "Does `code` contain unfinished work?",
+        "yes": "a TODO or FIXME stub, a placeholder value, an unimplemented!/todo!/NotImplementedError, or an empty branch meant to be filled in",
+        "no": "every path is implemented; comments mentioning future work do not count"
+      },
+      "outcome": "no_unfinished_work",
+      "evidence": {
+        "kind": "reviewed_case",
+        "assessor": "codex:gpt-6.1-sol",
+        "rationale": "Prose documents the current supported boundary; it does not contain an unimplemented code path.",
+        "artifact": "Prose documents the current supported boundary; it does not contain an unimplemented code path.",
+        "artifact_sha256": "9d3f8fb320ef2b29b44533e193edf0e23ec76f8fe69bc358c32c8dcd478c6844"
+      }
+    }
+  ]
+}

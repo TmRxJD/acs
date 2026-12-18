@@ -1,0 +1,76 @@
+{
+  "family": "native-archive",
+  "split": "train",
+  "cases": [
+    {
+      "variant": "clean-0",
+      "spec": "code_chunk",
+      "state": {
+        "file": "src/hermes/native.rs",
+        "code": "//! Hermes ABIv1 boundary. Explicit notes and observations, never native prompt files.\nmod legacy;\nuse std::{\n    collections::BTreeSet,\n    fs::{self, File, OpenOptions},\n    io::{Read, Write},\n    path::{Path, PathBuf},\n};\n\nuse serde::{Deserialize, Serialize};\nuse sha2::{Digest, Sha256};\n\nuse crate::{\n    Error, Id, Result,\n    context::{ContextRouter, Continuity},\n    discovery::{DiscoveryQuery, Index},\n    graph::{Artifact, Graph, Node},\n    layers::{ArchiveAccess, ArchiveRecord, ArchiveStore, FileArchive},\n    provenance::{Origin, Provenance},\n    reflection::KriticReport,\n    selection::ContextSelection,\n    substrate::Substrate,\n};\n\n"
+      },
+      "outcome": "no_unfinished_work",
+      "review": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code."
+    },
+    {
+      "variant": "clean-1",
+      "spec": "code_chunk",
+      "state": {
+        "file": "src/hermes/native.rs",
+        "code": "fn reuse_archive(record: &ArchiveRecord, key: Id, store: &impl ArchiveStore) -> Result<Id> {\n    if store.get(&key, ArchiveAccess::Consolidation)? != *record {\n        return Err(Error::Conflict(\"archive content collision\".into()));\n    }\n    Ok(key)\n}\n"
+      },
+      "outcome": "no_unfinished_work",
+      "review": "This excerpt has no path explicitly left unimplemented. Imports/declarations and complete helpers are not stubs. Some examples are contract fixtures rather than live code."
+    },
+    {
+      "variant": "planted-stub",
+      "spec": "code_chunk",
+      "state": {
+        "file": "src/hermes/native.rs",
+        "code": "fn reuse_archive(record: &ArchiveRecord, key: Id, store: &impl ArchiveStore) -> Result<Id> {\n    if store.get(&key, ArchiveAccess::Consolidation)? != *record {\n        return Err(Error::Conflict(\"archive content collision\".into()));\n    }\n    Ok(key)\n}\n\nfn pending_native_archive() { todo!(\"finish this operation\"); }\n"
+      },
+      "outcome": "unfinished",
+      "review": "Counterfactual fixture: an added function body explicitly uses todo!, so a declared path is unimplemented. No production file was mutated."
+    },
+    {
+      "variant": "complete-hunk",
+      "spec": "code_change",
+      "state": {
+        "file": "src/hermes/native.rs",
+        "added": "@@ -1,0 +1,2 @@\n+fn reuse_archive(record: &ArchiveRecord, key: Id, store: &impl ArchiveStore) -> Result<Id> {\n+    if store.get(&key, ArchiveAccess::Consolidation)? != *record {\n+        return Err(Error::Conflict(\"archive content collision\".into()));\n+    }\n+    Ok(key)\n+}\n"
+      },
+      "outcome": "no_unfinished_work",
+      "review": "The added helper implements every declared path; no explicit placeholder remains. The hunk uses production added-line representation."
+    },
+    {
+      "variant": "unfinished-hunk",
+      "spec": "code_change",
+      "state": {
+        "file": "src/hermes/native.rs",
+        "added": "@@ -1,0 +1,1 @@\n+fn pending_change_native_archive() { unimplemented!(\"missing behavior\"); }\n"
+      },
+      "outcome": "unfinished",
+      "review": "Counterfactual added path calls unimplemented!, which is an explicit unfinished implementation."
+    },
+    {
+      "variant": "complete-task",
+      "spec": "completeness",
+      "state": {
+        "task": "Validate existing immutable archive content with the bounded store before returning its key.",
+        "change_summary": "fn reuse_archive(record: &ArchiveRecord, key: Id, store: &impl ArchiveStore) -> Result<Id> {\n    if store.get(&key, ArchiveAccess::Consolidation)? != *record {\n        return Err(Error::Conflict(\"archive content collision\".into()));\n    }\n    Ok(key)\n}\n"
+      },
+      "outcome": "complete",
+      "review": "Implements all requirements stated in the task. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete."
+    },
+    {
+      "variant": "incomplete-task",
+      "spec": "completeness",
+      "state": {
+        "task": "Validate existing immutable archive content with the bounded store before returning its key.",
+        "change_summary": "fn reuse_archive(record: &ArchiveRecord, key: Id, store: &impl ArchiveStore) -> Result<Id> { Ok(key) }"
+      },
+      "outcome": "incomplete",
+      "review": "Misses an explicit requirement: content comparison, profile config creation, Unicode scalar measurement, or deterministic identifier tie-breaking respectively. Reviewed against the exact task, not a Kev probability. These are focused contract fixtures, not claims that a whole application is complete."
+    }
+  ]
+}
